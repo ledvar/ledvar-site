@@ -19,15 +19,18 @@ The library API is documented on **docs.rs** (generated automatically):
 ## CLI at a glance
 
 ```bash
-ledvar validate snapshot.json
-ledvar hash     snapshot.json
-ledvar diff     previous.json current.json
-ledvar canon    snapshot.json     # the exact bytes fed to SHA-256
-ledvar schema --out json          # the reference schema
+ledvar validate snapshot-a.json               # check it is well-formed
+ledvar hash     snapshot-a.json               # each node's identity_key + content_hash
+ledvar diff     snapshot-a.json snapshot-b.json   # what changed between two snapshots
+ledvar canon    snapshot-a.json               # the exact bytes fed to SHA-256
+ledvar schema --out json                      # the reference schema
 ```
 
 Input and output formats are independent axes (`--in` / `--out`). JSON is always available; YAML is
 opt-in behind a build feature.
+
+New to the CLI? The [Getting started](getting-started.md) page runs every one of these against real
+example snapshots, with the output shown.
 
 ## Any language is welcome
 
