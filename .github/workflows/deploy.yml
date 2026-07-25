@@ -1,0 +1,66 @@
+# Build the mdBook site and publish it to GitHub Pages.
+#
+# Model (A) — self-contained: the mirrored docs (SPEC/DIFF/GUIDE/MANIFESTO from the protocol repo,
+# canonical-hashing from ledvar-rs) are COMMITTED in this repo, already synced with `sync-docs.sh`.
+# This workflow only builds them. When a mirrored doc changes upstream, run `./sync-docs.sh` locally
+# and commit the result.
+#
+# The eventual model (B) — this workflow clones the protocol and ledvar-rs repos and runs
+# `sync-docs.sh` in CI, so the site is always fresh from source. That needs both repos to be PUBLIC
+# (a public `git clone`, no token) — switch to it once they are open.
+#
+# The GitHub-hosted runner has no mdBook, so we fetch a pinned release binary — the same version the
+# site was authored and tested against. Pin it: a newer mdBook could render or fold differently.
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # allow a manual redeploy from the Actions tab
+
+# Least privilege: read the repo, write to Pages, and mint the deploy's id-token.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; don't cancel a run mid-publish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  MDBOOK_VERSION: "0.5.4"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install the pinned mdBook
+        run: |
+          set -euo pipefail
+          url="https://github.com/rust-lang/mdBook/releases/download/v${MDBOOK_VERSION}/mdbook-v${MDBOOK_VERSION}-x86_64-unknown-linux-gnu.tar.gz"
+          mkdir -p "$HOME/.mdbook"
+          curl -sSL "$url" | tar -xz -C "$HOME/.mdbook"
+          echo "$HOME/.mdbook" >> "$GITHUB_PATH"
+
+      - name: Build
+        run: mdbook build
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: book # mdBook's output directory
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,19 @@
+[book]
+title = "Ledvar"
+description = "An open protocol for remembering what changed."
+authors = ["Maykon Luiz Matos Araújo"]
+language = "en"
+src = "src"
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+# The protocol repo is the root of the project — the icon in the top bar goes there.
+git-repository-url = "https://github.com/ledvar/ledvar"
+
+[output.html.fold]
+enable = true
+level = 1
+
+[output.html.search]
+enable = true

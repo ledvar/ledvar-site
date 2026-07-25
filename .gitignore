@@ -1,0 +1,11 @@
+# mdBook build output
+/book
+
+# Portuguese review mirrors — para o autor conferir o texto; NUNCA publicados.
+# (O site é só em inglês: o texto normativo do protocolo é o inglês. O mdBook ignora
+#  .md fora do SUMMARY, então estes nem entram no build.)
+*-ptbr.md
+
+# OS / editor cruft
+.DS_Store
+*.swp

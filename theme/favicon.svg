@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Ledvar">
+  <rect width="32" height="32" rx="7" fill="#2A2F3A"/>
+  <rect x="8"  y="8.5"  width="14" height="2.8" rx="1.4" fill="#F4F4EF"/>
+  <rect x="11" y="13.5" width="14" height="2.8" rx="1.4" fill="#E0A43B"/>
+  <rect x="8"  y="18.5" width="14" height="2.8" rx="1.4" fill="#F4F4EF"/>
+  <rect x="8"  y="23.5" width="11" height="2.8" rx="1.4" fill="#F4F4EF"/>
+</svg>
