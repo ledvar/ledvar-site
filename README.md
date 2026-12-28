@@ -31,3 +31,9 @@ Pushing to `main` builds the book and publishes it to **GitHub Pages** at
 [ledvar.org](https://ledvar.org) — see [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
 The mirrored docs are committed here and synced by hand for now (`./sync-docs.sh`); once the source
 repos are public, the workflow can clone them and sync in CI instead.
+
+## License
+
+Apache-2.0, like the protocol and the implementation this site documents. See [`LICENSE`](LICENSE)
+and [`NOTICE`](NOTICE). The name "Ledvar" is handled separately — see
+[`TRADEMARKS.md`](https://github.com/ledvar/ledvar/blob/main/TRADEMARKS.md) in the protocol repository.

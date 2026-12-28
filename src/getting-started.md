@@ -14,8 +14,9 @@ cargo install ledvar
 ```
 
 Prefer a prebuilt binary? Grab one from the
-[releases page](https://github.com/ledvar/ledvar-rs/releases) (Linux, Windows, macOS) — and
-[verify its signature](verifying.md) before you trust it.
+[releases page](https://github.com/ledvar/ledvar-rs/releases) (Linux, Windows, macOS on Apple
+Silicon) — and [verify its signature](verifying.md) before you trust it. Anywhere else, an Intel Mac
+included, `cargo install ledvar` builds it from source.
 
 ## A real snapshot
 
@@ -149,7 +150,17 @@ $ echo $?
 
 Ill-formed input gets a clear reason and a **non-zero exit** — never a hash. The whole
 [`examples/`](https://github.com/ledvar/ledvar/tree/main/examples) folder ships `reject-*` files, one
-per rule, each demonstrating exactly what is turned away and why.
+per rule.
+
+Most of them are a **single node** rather than a whole snapshot, because most of the rules are
+node-level. `validate` reads a snapshot, so point `canon` (or `hash`) at those — both accept either
+shape, and both refuse before hashing:
+
+```console
+$ curl -sO https://raw.githubusercontent.com/ledvar/ledvar/main/examples/reject-empty-path.json
+$ ledvar canon reject-empty-path.json
+error: node at index 0 has an empty path
+```
 
 ## `schema` — the reference shape
 

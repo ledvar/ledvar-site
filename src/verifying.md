@@ -1,6 +1,7 @@
 # Verifying releases
 
-Every `ledvar` release binary is published with two companion files:
+Every `ledvar` release file — each binary, and the bill of materials that comes with it — is
+published with two companion files:
 
 | File | Proves | Protects you from |
 |---|---|---|
@@ -36,8 +37,8 @@ gpg --import ledvar-public-key.asc
 gpg --fingerprint 911CCB7A80D349FB
 
 # 3. verify the release you downloaded
-gpg --verify ledvar-v0.1.0-x86_64-unknown-linux-musl.tar.gz.asc \
-             ledvar-v0.1.0-x86_64-unknown-linux-musl.tar.gz
+gpg --verify ledvar-v0.1.1-x86_64-unknown-linux-musl.tar.gz.asc \
+             ledvar-v0.1.1-x86_64-unknown-linux-musl.tar.gz
 ```
 
 A good result looks like this:
@@ -56,8 +57,9 @@ The fingerprint check is what settles it.
 
 ## What is signed
 
-- **Release artifacts** — every `.tar.gz` / `.zip` on the
+- **Release binaries** — every `.tar.gz` / `.zip` on the
   [ledvar-rs releases page](https://github.com/ledvar/ledvar-rs/releases).
+- **Bills of materials** — every `.cdx.json` beside them, from `0.1.1` on. See below.
 - **Release tags** — the git tag itself carries a signature.
 
 Signatures are **detached**: the `.asc` sits beside the file and the binary itself is untouched, so
@@ -66,6 +68,33 @@ you can verify a download without altering it.
 Published releases are also **immutable** — once a release is live, its binaries can never be
 replaced, not even by the maintainer. Signing proves *who made it*; immutability proves *it hasn't
 changed since*. A fix means a new version, never an edit to an old one.
+
+## What is inside the binary (SBOM)
+
+From `0.1.1` on, every binary ships with a software bill of materials:
+`ledvar-<version>-<target>.cdx.json`, in [CycloneDX](https://cyclonedx.org/) JSON, with its own
+`.sha256` and `.asc`. It lists every crate linked into **that** binary — name, version, the SHA-256 of
+its source as published on crates.io, and its licence. There is one per platform because the list
+differs per platform: the Windows binary links crates the Linux one does not.
+
+Verify it exactly like the binary — same key, same steps:
+
+```bash
+gpg --verify ledvar-v0.1.1-x86_64-unknown-linux-musl.cdx.json.asc \
+             ledvar-v0.1.1-x86_64-unknown-linux-musl.cdx.json
+```
+
+Then hand it to the vulnerability or licence scanner you already use.
+
+What the signature on it means, and what it does not:
+
+- **It means** the maintainer vouches that this is the dependency set resolved from the committed
+  `Cargo.lock` for that target. The release fails if the file does not match, crate for crate, what
+  Cargo links.
+- **It does not mean** the binary was provably built from that list. That is build provenance, a
+  different mechanism, and this project does not claim it yet.
+
+Build-only dependencies are left out: they are not in the binary. Releases before `0.1.1` have no SBOM.
 
 ## If the key is ever compromised
 
