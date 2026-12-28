@@ -12,7 +12,8 @@
 #   ./sync-docs.sh
 #
 # Source repos: $LEDVAR_PROTOCOL_DIR / $LEDVAR_RS_DIR, else the sibling checkouts (../ledvar, ../ledvar-rs).
-# Later, this same logic runs in CI against the PUBLIC repos and opens a PR — see DEV-NOTES.md.
+# Later, this same logic runs in CI against the PUBLIC repos — see "model (B)" at the top of
+# .github/workflows/deploy.yml.
 #
 # The site is English-only: the protocol's normative text is English, and a translation living beside
 # a normative spec invites the wrong kind of ambiguity.
