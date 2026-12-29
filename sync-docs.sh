@@ -4,6 +4,7 @@
 #
 #   src/ledvar/      <- the protocol repo   (SPEC, DIFF, GUIDE, MANIFESTO)
 #   src/ledvar-rs/   <- the Rust impl repo  (canonical-hashing)
+#   src/ledvar-snapshot-hash/ <- the snapshot-hash repo (HASHES)
 #   src/*.md         <- site-only pages (never touched by this script)
 #
 # As the ecosystem grows, each new project drops its docs into its own folder — no name collisions,
@@ -11,7 +12,8 @@
 #
 #   ./sync-docs.sh
 #
-# Source repos: $LEDVAR_PROTOCOL_DIR / $LEDVAR_RS_DIR, else the sibling checkouts (../ledvar, ../ledvar-rs).
+# Source repos: $LEDVAR_PROTOCOL_DIR / $LEDVAR_RS_DIR / $LEDVAR_SNAPSHOT_HASH_DIR, else the sibling
+# checkouts (../ledvar, ../ledvar-rs, ../ledvar-snapshot-hash).
 # Later, this same logic runs in CI against the PUBLIC repos — see "model (B)" at the top of
 # .github/workflows/deploy.yml.
 #
@@ -21,8 +23,10 @@ set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 P="${LEDVAR_PROTOCOL_DIR:-$HERE/../ledvar}"
 RS="${LEDVAR_RS_DIR:-$HERE/../ledvar-rs}"
+SH="${LEDVAR_SNAPSHOT_HASH_DIR:-$HERE/../ledvar-snapshot-hash}"
 [ -d "$P" ] || { echo "protocol repo not found: $P (set LEDVAR_PROTOCOL_DIR)" >&2; exit 2; }
 [ -d "$RS" ] || { echo "ledvar-rs repo not found: $RS (set LEDVAR_RS_DIR)" >&2; exit 2; }
+[ -d "$SH" ] || { echo "ledvar-snapshot-hash repo not found: $SH (set LEDVAR_SNAPSHOT_HASH_DIR)" >&2; exit 2; }
 
 # mdBook is stricter than GitHub: a bare `map<string, set<string>>` in a table cell parses as an HTML
 # tag. Wrap those type names in backticks so they render as code.
@@ -48,10 +52,14 @@ copy "$RS/docs/canonical-hashing.md" "$HERE/src/ledvar-rs/canonical-hashing.md" 
   "docs/canonical-hashing.md in the ledvar-rs repo"
 n=$((n + 1))
 
+copy "$SH/HASHES.md" "$HERE/src/ledvar-snapshot-hash/HASHES.md" \
+  "HASHES.md in the ledvar-snapshot-hash repo"
+n=$((n + 1))
+
 # The GPG public key, verbatim (mdBook copies any non-.md file in src/ straight to the built site, so
 # it is served at ledvar.org/ledvar-public-key.asc). It is mirrored from the protocol repo rather than
 # maintained twice: publishing the SAME key on two independent hosts is exactly what makes the
 # fingerprint check meaningful — see src/verifying.md.
 cp "$P/ledvar-public-key.asc" "$HERE/src/ledvar-public-key.asc"
 
-echo "synced $n mirrored docs + the public key -> src/ledvar/, src/ledvar-rs/, src/"
+echo "synced $n mirrored docs + the public key -> src/ledvar/, src/ledvar-rs/, src/ledvar-snapshot-hash/, src/"

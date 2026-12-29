@@ -1,8 +1,8 @@
 # ledvar-site
 
-The documentation site for the [Ledvar protocol](https://github.com/ledvar/ledvar) and its Rust
-reference implementation, [`ledvar-rs`](https://github.com/ledvar/ledvar-rs). Built with
-[mdBook](https://rust-lang.github.io/mdBook/).
+The documentation site for the [Ledvar protocol](https://github.com/ledvar/ledvar), its Rust
+reference implementation, [`ledvar-rs`](https://github.com/ledvar/ledvar-rs), and the ecosystem
+pieces published around them. Built with [mdBook](https://rust-lang.github.io/mdBook/).
 
 ## Build
 
@@ -16,9 +16,9 @@ Requires `mdbook` (`cargo install mdbook`).
 ## Layout
 
 Pages written for the site live at the top of `src/`. Docs **mirrored from the other projects** live
-in a folder named after their source repo — `src/ledvar/` (the protocol) and `src/ledvar-rs/` (the
-Rust implementation) — so provenance is visible from the path, and each project of the ecosystem gets
-its own box. The mirrors carry an HTML-comment header saying so; **edit the source repo, not the
+in a folder named after their source repo — `src/ledvar/` (the protocol), `src/ledvar-rs/` (the Rust
+implementation) and `src/ledvar-snapshot-hash/` (the snapshot hashes) — so provenance is visible from
+the path, and each project of the ecosystem gets its own box. The mirrors carry an HTML-comment header saying so; **edit the source repo, not the
 mirror**. Re-sync with:
 
 ```bash
@@ -29,8 +29,8 @@ mirror**. Re-sync with:
 
 Pushing to `main` builds the book and publishes it to **GitHub Pages** at
 [ledvar.org](https://ledvar.org) — see [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
-The mirrored docs are committed here and synced by hand for now (`./sync-docs.sh`); once the source
-repos are public, the workflow can clone them and sync in CI instead.
+The mirrored docs are committed here and synced by hand (`./sync-docs.sh`). The source repos are
+public, so the workflow could clone them and sync in CI instead; that is not done yet.
 
 ## License
 

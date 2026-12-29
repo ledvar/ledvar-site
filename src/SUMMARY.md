@@ -15,6 +15,7 @@
 - [Writing a collector](writing-a-collector.md)
 - [Implementation (ledvar-rs)](implementation.md)
   - [Canonical hashing — design note](ledvar-rs/canonical-hashing.md)
+- [Snapshot hashes (ledvar-snapshot-hash)](ledvar-snapshot-hash/HASHES.md)
 - [Verifying releases](verifying.md)
 
 # The project
