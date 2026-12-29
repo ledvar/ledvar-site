@@ -96,6 +96,22 @@ What the signature on it means, and what it does not:
 
 Build-only dependencies are left out: they are not in the binary. Releases before `0.1.1` have no SBOM.
 
+## Library crates
+
+`ledvar-core`, `ledvar-diff`, `ledvar-log` and `ledvar-snapshot-hash` are libraries. They publish no
+binaries, so there is no file to download and verify: Cargo fetches them from crates.io and checks
+each one against the checksum recorded in the registry index and in your `Cargo.lock`.
+
+What you can verify is where a version came from. Its release tag is signed with the key above, in
+every Ledvar repository:
+
+```bash
+git clone https://github.com/ledvar/ledvar-log && cd ledvar-log
+git tag -v v0.2.0
+```
+
+Their releases are immutable as well.
+
 ## If the key is ever compromised
 
 A revocation certificate exists for exactly that. If it is ever used, the key is published in its

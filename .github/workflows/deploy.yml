@@ -1,13 +1,14 @@
 # Build the mdBook site and publish it to GitHub Pages.
 #
 # Model (A) — self-contained: the mirrored docs (SPEC/DIFF/GUIDE/MANIFESTO from the protocol repo,
-# canonical-hashing from ledvar-rs) are COMMITTED in this repo, already synced with `sync-docs.sh`.
+# canonical-hashing from ledvar-rs, HASHES from ledvar-snapshot-hash) are COMMITTED in this repo,
+# already synced with `sync-docs.sh`.
 # This workflow only builds them. When a mirrored doc changes upstream, run `./sync-docs.sh` locally
 # and commit the result.
 #
-# The eventual model (B) — this workflow clones the protocol and ledvar-rs repos and runs
-# `sync-docs.sh` in CI, so the site is always fresh from source. That needs both repos to be PUBLIC
-# (a public `git clone`, no token) — switch to it once they are open.
+# The eventual model (B) — this workflow clones the source repos and runs `sync-docs.sh` in CI, so
+# the site is always fresh from source. It needs them to be PUBLIC (a public `git clone`, no token),
+# which they now are; the switch itself is not done yet.
 #
 # The GitHub-hosted runner has no mdBook, so we fetch a pinned release binary — the same version the
 # site was authored and tested against. Pin it: a newer mdBook could render or fold differently.
