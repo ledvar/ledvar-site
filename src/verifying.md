@@ -37,8 +37,8 @@ gpg --import ledvar-public-key.asc
 gpg --fingerprint 911CCB7A80D349FB
 
 # 3. verify the release you downloaded
-gpg --verify ledvar-v0.1.1-x86_64-unknown-linux-musl.tar.gz.asc \
-             ledvar-v0.1.1-x86_64-unknown-linux-musl.tar.gz
+gpg --verify ledvar-v0.1.2-x86_64-unknown-linux-musl.tar.gz.asc \
+             ledvar-v0.1.2-x86_64-unknown-linux-musl.tar.gz
 ```
 
 A good result looks like this:
@@ -80,8 +80,8 @@ differs per platform: the Windows binary links crates the Linux one does not.
 Verify it exactly like the binary — same key, same steps:
 
 ```bash
-gpg --verify ledvar-v0.1.1-x86_64-unknown-linux-musl.cdx.json.asc \
-             ledvar-v0.1.1-x86_64-unknown-linux-musl.cdx.json
+gpg --verify ledvar-v0.1.2-x86_64-unknown-linux-musl.cdx.json.asc \
+             ledvar-v0.1.2-x86_64-unknown-linux-musl.cdx.json
 ```
 
 Then hand it to the vulnerability or licence scanner you already use.
@@ -107,7 +107,7 @@ every Ledvar repository:
 
 ```bash
 git clone https://github.com/ledvar/ledvar-log && cd ledvar-log
-git tag -v v0.2.0
+git tag -v v0.2.1
 ```
 
 Their releases are immutable as well.
