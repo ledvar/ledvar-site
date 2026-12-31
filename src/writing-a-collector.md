@@ -49,5 +49,16 @@ Observing two files and emitting a snapshot:
 }
 ```
 
+## Delivering the snapshot
+
+How a snapshot travels is **outside the protocol**: the specification excludes the wire and the
+serialization format on purpose, so a collector may write a file, print to stdout, or send it anywhere.
+
+In this ecosystem, a collector that sends to a gateway speaks
+[`ledvar-ingest`](https://github.com/ledvar/ledvar-ingest): one gRPC call, `Submit`, per snapshot. The
+snapshot goes as the JSON above, byte for byte — not re-encoded as Protocol Buffers — and the
+[`.proto`](https://github.com/ledvar/ledvar-ingest/blob/main/proto/ingest.proto) is meant to be copied
+into a collector written in any language.
+
 > This page is a starting point — a fuller, worked walkthrough (a real iptables / cloud collector) is
 > coming. For the complete set of modeling rules, read the [modeling guide](ledvar/GUIDE.md).
